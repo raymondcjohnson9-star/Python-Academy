@@ -108,4 +108,4 @@ const pythonCheck = spawnSync("python3", ["-c", pythonSource], {
 if (pythonCheck.error) throw pythonCheck.error;
 assert.equal(pythonCheck.status, 0, pythonCheck.stderr || pythonCheck.stdout);
 
-console.log("Validated " + lessons.length + " lessons, " + context.topicExtras.length + " practice sets, " + gradedChallengeCount + " graded beginner exercises, " + workflowList.length + " workflows and Python example syntax/output fixtures.");
+console.log("Validated " + lessons.length + " lessons, " + context.topicExtras.length + " practice sets, " + gradedChallengeCount + " graded exercises across authored Beginner and Intermediate lessons, " + workflowList.length + " workflows and Python example syntax/output fixtures.");
