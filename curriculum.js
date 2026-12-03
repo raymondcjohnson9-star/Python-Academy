@@ -1,4 +1,4 @@
-// Full Python Academy roadmap. All 91 topics have lesson entries; the first 12 are individually authored.
+// Full Python Academy roadmap. All 91 topics have lesson entries; the first 20 are individually authored.
 // Later entries are introductory starter lessons and still need deeper sub-lessons and graded practice.
 window.pythonCurriculum = [
 {level:"Beginner",subtitle:"Build a strong foundation in Python",status:"Available now",topics:["Getting started with Python","Variables and values","Understanding strings","Numbers and calculations","Getting input from users","Making decisions with if","Loops: for and while","Lists and collections","Functions","Dictionaries","Files and error handling","Object-oriented Python","Tuples and sets","Working with modules and imports","More string and list methods","Debugging beginner programs","Beginner review and mini-project"]},
