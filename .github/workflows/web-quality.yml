@@ -1,4 +1,5 @@
 name: Web quality checks
+# Validates authored Beginner and Intermediate lessons, exercises and runtime examples.
 
 on:
   push:
