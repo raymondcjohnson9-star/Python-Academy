@@ -177,7 +177,7 @@ function renderTopicExercises(index){
  const panel=document.createElement("section");panel.className="topic-practice";
  const challenges=window.pythonAcademyBeginnerChallenges&&window.pythonAcademyBeginnerChallenges[index];
  if(challenges){
-  panel.innerHTML='<p class="eyebrow">GRADED BEGINNER PRACTICE</p><h2>Prove what you can do</h2><p class="muted">Write a solution for each task and select Check answer. Your code runs in the browser and is checked against the expected output. The first run needs internet to load Python.</p><div id="topicTasks" class="challenge-list"></div><p id="taskProgress" class="task-progress"></p>';
+  panel.innerHTML='<p class="eyebrow">GRADED PRACTICE</p><h2>Prove what you can do</h2><p class="muted">Write a solution for each task and select Check answer. Your code runs in the browser and is checked against the expected output. The first run needs internet to load Python.</p><div id="topicTasks" class="challenge-list"></div><p id="taskProgress" class="task-progress"></p>';
   body.appendChild(panel);
   const host=panel.querySelector("#topicTasks");
   challenges.forEach((challenge,i)=>{
