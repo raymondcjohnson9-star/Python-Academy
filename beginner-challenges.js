@@ -1,4 +1,4 @@
-// Graded output-based practice for the 12 individually authored beginner lessons.
+// Graded output-based practice for all 17 Beginner lessons.
 // Each check runs learner code in a fresh Python namespace and compares its printed output.
 window.pythonAcademyBeginnerChallenges = [
 [
