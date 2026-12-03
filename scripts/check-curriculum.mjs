@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 const context = { console };
 context.window = context;
 
-for (const path of ["curriculum.js", "topic-extras.js", "extended-lessons.js", "beginner-authored.js", "beginner-challenges.js", "workflows.js"]) {
+for (const path of ["curriculum.js", "topic-extras.js", "extended-lessons.js", "beginner-authored.js", "beginner-challenges.js", "intermediate-authored.js", "workflows.js"]) {
   runInNewContext(await read(path), context, { filename: path });
 }
 context.topicExtras = context.window.topicExtras;
@@ -37,10 +37,10 @@ for (const [index, lesson] of lessons.entries()) {
 }
 
 const beginnerChallenges = context.pythonAcademyBeginnerChallenges;
-assert.equal(beginnerChallenges.length, 17, "Expected graded challenges for all 17 Beginner lessons");
+assert.equal(beginnerChallenges.length, 20, "Expected graded challenges for all 20 authored lessons");
 let gradedChallengeCount = 0;
 for (const [lessonIndex, challenges] of beginnerChallenges.entries()) {
-  assert.equal(challenges.length, 3, "Beginner lesson " + (lessonIndex + 1) + " must have three graded exercises");
+  assert.equal(challenges.length, 3, "Authored lesson " + (lessonIndex + 1) + " must have three graded exercises");
   for (const [challengeIndex, challenge] of challenges.entries()) {
     assert.ok(challenge.prompt && typeof challenge.starter === "string", "Challenge prompt/starter missing");
     assert.ok(typeof challenge.solution === "string" && challenge.solution.trim(), "Challenge solution missing");
@@ -58,7 +58,7 @@ for (const flow of workflowList) {
 
 assert.ok(appSource.includes("py.setStdin("), "The playground should provide Python standard input");
 assert.ok(appSource.includes("loadPyodide({ indexURL: PYODIDE_CDN })"), "Pyodide should load from its explicit CDN directory");
-assert.ok(appSource.includes("checkBeginnerChallenge"), "Beginner practice must have an output-checking runner");
+assert.ok(appSource.includes("checkBeginnerChallenge"), "Authored practice must have an output-checking runner");
 assert.ok(appSource.includes("canCompleteCurrentLesson()"), "Lesson completion must use the quiz and practice gate");
 assert.ok(appSource.includes("practicePassed"), "Passed beginner checks must be saved");
 
