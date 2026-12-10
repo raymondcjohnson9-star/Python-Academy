@@ -116,6 +116,11 @@ function openLesson(index){
  document.getElementById("previousLesson").disabled=index===0;
 }
 
+function getGradedChallenges(index){
+ if(index>=17&&index<20)return window.pythonAcademyBeginnerChallenges&&window.pythonAcademyBeginnerChallenges[index];
+ if(index>=20&&index<23)return window.pythonAcademyIntermediateChallenges&&window.pythonAcademyIntermediateChallenges[index-20];
+ return null;
+}
 function isPracticeComplete(index){
  const challenges=getGradedChallenges(index);
  if(challenges){
@@ -175,7 +180,7 @@ function renderTopicExercises(index){
  const heading=document.createElement("h2");heading.textContent="Go deeper";
  const paragraph=document.createElement("p");paragraph.textContent=detail.extra;body.append(heading,paragraph);
  const panel=document.createElement("section");panel.className="topic-practice";
- const challenges=window.pythonAcademyBeginnerChallenges&&window.pythonAcademyBeginnerChallenges[index];
+ const challenges=getGradedChallenges(index);
  if(challenges){
   panel.innerHTML='<p class="eyebrow">GRADED PRACTICE</p><h2>Prove what you can do</h2><p class="muted">Write a solution for each task and select Check answer. Your code runs in the browser and is checked against the expected output. The first run needs internet to load Python.</p><div id="topicTasks" class="challenge-list"></div><p id="taskProgress" class="task-progress"></p>';
   body.appendChild(panel);
