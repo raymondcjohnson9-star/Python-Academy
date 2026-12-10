@@ -55,7 +55,8 @@ assert.equal(intermediateChallenges.length, 6, "Expected graded challenges for a
 for (const [lessonIndex, group] of intermediateChallenges.entries()) {
   assert.equal(group.length, 3, "Intermediate lesson " + (lessonIndex + 1) + " must have three graded exercises");
   for (const challenge of group) {
-    assert.ok(challenge.prompt && challenge.solution && typeof challenge.expected === "string" && typeof challenge.stdin === "string", "Intermediate challenge is incomplete");
+    gradedChallengeCount++;
+    assert.ok(challenge.prompt && typeof challenge.starter === "string" && challenge.solution && typeof challenge.expected === "string" && typeof challenge.stdin === "string", "Intermediate challenge is incomplete");
   }
 }
 const workflowList = context.pythonAcademyWorkflows;
