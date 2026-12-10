@@ -117,7 +117,7 @@ function openLesson(index){
 }
 
 function isPracticeComplete(index){
- const challenges=window.pythonAcademyBeginnerChallenges&&window.pythonAcademyBeginnerChallenges[index];
+ const challenges=getGradedChallenges(index);
  if(challenges){
   const passed=state.practicePassed[index]||[];
   return challenges.every((_,i)=>passed[i]===true);
@@ -129,7 +129,7 @@ function canCompleteCurrentLesson(){
  return answerCorrect&&selectedAnswer===lessons[currentLesson].answer&&isPracticeComplete(currentLesson);
 }
 async function checkBeginnerChallenge(lessonIndex,challengeIndex,editor,feedback,button){
- const challenge=window.pythonAcademyBeginnerChallenges[lessonIndex][challengeIndex];
+ const challenge=getGradedChallenges(lessonIndex)[challengeIndex];
  const code=editor.value.trim();
  if(!code){feedback.textContent="Write your Python solution before checking it.";return;}
  const originalLabel=button.textContent;
