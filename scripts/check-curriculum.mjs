@@ -50,7 +50,15 @@ for (const [lessonIndex, challenges] of beginnerChallenges.entries()) {
   }
 }
 
-const intermediateChallenges = context.pythonAcademyIntermediateChallenges;\nassert.equal(intermediateChallenges.length, 6, "Expected graded challenges for all six authored Intermediate lessons");\nfor (const [lessonIndex, group] of intermediateChallenges.entries()) {\n  assert.equal(group.length, 3, "Intermediate lesson " + (lessonIndex + 1) + " must have three graded exercises");\n  for (const challenge of group) {\n    assert.ok(challenge.prompt && challenge.solution && typeof challenge.expected === "string" && typeof challenge.stdin === "string", "Intermediate challenge is incomplete");\n  }\n}\nconst workflowList = context.pythonAcademyWorkflows;
+const intermediateChallenges = context.pythonAcademyIntermediateChallenges;
+assert.equal(intermediateChallenges.length, 6, "Expected graded challenges for all six authored Intermediate lessons");
+for (const [lessonIndex, group] of intermediateChallenges.entries()) {
+  assert.equal(group.length, 3, "Intermediate lesson " + (lessonIndex + 1) + " must have three graded exercises");
+  for (const challenge of group) {
+    assert.ok(challenge.prompt && challenge.solution && typeof challenge.expected === "string" && typeof challenge.stdin === "string", "Intermediate challenge is incomplete");
+  }
+}
+const workflowList = context.pythonAcademyWorkflows;
 assert.ok(Array.isArray(workflowList) && workflowList.length >= 6, "Expected the guided and real-world workflow collection");
 for (const flow of workflowList) {
   assert.ok(flow.title && flow.category && Array.isArray(flow.steps) && flow.steps.length >= 3, "Workflow " + flow.id + " is incomplete");
