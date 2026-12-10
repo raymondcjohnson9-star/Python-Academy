@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 const context = { console };
 context.window = context;
 
-for (const path of ["curriculum.js", "topic-extras.js", "extended-lessons.js", "beginner-authored.js", "beginner-challenges.js", "intermediate-authored.js", "workflows.js"]) {
+for (const path of ["curriculum.js", "topic-extras.js", "extended-lessons.js", "beginner-authored.js", "beginner-challenges.js", "intermediate-authored.js", "intermediate-next.js", "workflows.js"]) {
   runInNewContext(await read(path), context, { filename: path });
 }
 context.topicExtras = context.window.topicExtras;
@@ -37,7 +37,7 @@ for (const [index, lesson] of lessons.entries()) {
 }
 
 const beginnerChallenges = context.pythonAcademyBeginnerChallenges;
-assert.equal(beginnerChallenges.length, 20, "Expected graded challenges for all 20 authored lessons");
+assert.equal(beginnerChallenges.length, 20, "Expected graded challenges for all 23 authored lessons");
 let gradedChallengeCount = 0;
 for (const [lessonIndex, challenges] of beginnerChallenges.entries()) {
   assert.equal(challenges.length, 3, "Authored lesson " + (lessonIndex + 1) + " must have three graded exercises");
@@ -50,7 +50,7 @@ for (const [lessonIndex, challenges] of beginnerChallenges.entries()) {
   }
 }
 
-const workflowList = context.pythonAcademyWorkflows;
+const intermediateChallenges = context.pythonAcademyIntermediateChallenges;\nassert.equal(intermediateChallenges.length, 6, "Expected graded challenges for all six authored Intermediate lessons");\nfor (const [lessonIndex, group] of intermediateChallenges.entries()) {\n  assert.equal(group.length, 3, "Intermediate lesson " + (lessonIndex + 1) + " must have three graded exercises");\n  for (const challenge of group) {\n    assert.ok(challenge.prompt && challenge.solution && typeof challenge.expected === "string" && typeof challenge.stdin === "string", "Intermediate challenge is incomplete");\n  }\n}\nconst workflowList = context.pythonAcademyWorkflows;
 assert.ok(Array.isArray(workflowList) && workflowList.length >= 6, "Expected the guided and real-world workflow collection");
 for (const flow of workflowList) {
   assert.ok(flow.title && flow.category && Array.isArray(flow.steps) && flow.steps.length >= 3, "Workflow " + flow.id + " is incomplete");
@@ -64,7 +64,7 @@ assert.ok(appSource.includes("practicePassed"), "Passed beginner checks must be 
 
 const pythonSource = String.raw`import json, subprocess, sys, tempfile
 data = json.load(sys.stdin)
-challenges = [item for group in data["beginner_challenges"] for item in group]
+challenges = [item for key in ("beginner_challenges", "intermediate_challenges") for group in data[key] for item in group]
 snippets = data["lesson_examples"] + [item["starter"] for item in challenges] + [item["solution"] for item in challenges]
 for number, source in enumerate(snippets, 1):
     try:
@@ -72,7 +72,7 @@ for number, source in enumerate(snippets, 1):
     except SyntaxError as error:
         print(f"Python snippet {number}: {error}", file=sys.stderr)
         raise SystemExit(1)
-for lesson_number, group in enumerate(data["beginner_challenges"], 1):
+for lesson_number, group in enumerate(data["beginner_challenges"] + data["intermediate_challenges"], 1):
     for exercise_number, challenge in enumerate(group, 1):
         with tempfile.TemporaryDirectory() as workdir:
             result = subprocess.run(
@@ -96,7 +96,7 @@ print(f"Validated {len(data['lesson_examples'])} lesson examples and {len(challe
 const pythonCheck = spawnSync("python3", ["-c", pythonSource], {
   input: JSON.stringify({
     lesson_examples: Array.from(lessons, (lesson) => lesson.code),
-    beginner_challenges: Array.from(beginnerChallenges, (group) => Array.from(group, (challenge) => ({
+    intermediate_challenges: Array.from(intermediateChallenges, (group) => Array.from(group, (challenge) => ({solution: challenge.solution, starter: challenge.starter, stdin: challenge.stdin, expected: challenge.expected}))),\n    beginner_challenges: Array.from(beginnerChallenges, (group) => Array.from(group, (challenge) => ({
       solution: challenge.solution,
       starter: challenge.starter,
       stdin: challenge.stdin,
