@@ -99,12 +99,13 @@ for lesson_number, group in enumerate(data["beginner_challenges"] + data["interm
         if actual != expected or result.stderr:
             print(f"Lesson {lesson_number}, exercise {exercise_number}: expected {expected!r}, got {actual!r}; stderr={result.stderr!r}", file=sys.stderr)
             raise SystemExit(1)
-print(f"Validated {len(data['lesson_examples'])} lesson examples and {len(challenges)} graded beginner solutions.")`;
+print(f"Validated {len(data['lesson_examples'])} lesson examples and {len(challenges)} graded beginner and Intermediate solutions.")`;
 
 const pythonCheck = spawnSync("python3", ["-c", pythonSource], {
   input: JSON.stringify({
     lesson_examples: Array.from(lessons, (lesson) => lesson.code),
-    intermediate_challenges: Array.from(intermediateChallenges, (group) => Array.from(group, (challenge) => ({solution: challenge.solution, starter: challenge.starter, stdin: challenge.stdin, expected: challenge.expected}))),\n    beginner_challenges: Array.from(beginnerChallenges, (group) => Array.from(group, (challenge) => ({
+    intermediate_challenges: Array.from(intermediateChallenges, (group) => Array.from(group, (challenge) => ({solution: challenge.solution, starter: challenge.starter, stdin: challenge.stdin, expected: challenge.expected}))),
+    beginner_challenges: Array.from(beginnerChallenges, (group) => Array.from(group, (challenge) => ({
       solution: challenge.solution,
       starter: challenge.starter,
       stdin: challenge.stdin,
