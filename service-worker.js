@@ -1,4 +1,4 @@
-const CACHE_NAME = "python-academy-v11";
+const CACHE_NAME = "python-academy-v12";
 const APP_FILES = ["./", "./index.html", "./styles.css", "./app.js", "./topic-extras.js", "./curriculum.js", "./extended-lessons.js", "./beginner-authored.js", "./beginner-challenges.js", "./intermediate-authored.js", "./intermediate-next.js", "./workflows.js", "./manifest.json"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));
