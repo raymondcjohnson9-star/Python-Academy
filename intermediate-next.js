@@ -1,4 +1,5 @@
-// Individually authored Intermediate lessons 4–6 (curriculum topics 21–23).\nwindow.pythonAcademyIntermediateChallenges = window.pythonAcademyIntermediateChallenges || [];
+// Individually authored Intermediate lessons 4–6 (curriculum topics 21–23).
+window.pythonAcademyIntermediateChallenges = window.pythonAcademyIntermediateChallenges || [];
 (function () {
 const lessons = [
 {title:"Function arguments: *args and **kwargs",desc:"Accept flexible positional and keyword arguments safely.",intro:"Python functions can accept a flexible number of arguments. *args collects extra positional arguments into a tuple; **kwargs collects extra named arguments into a dictionary.",sections:[
