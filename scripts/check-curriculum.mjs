@@ -51,7 +51,7 @@ for (const [lessonIndex, challenges] of beginnerChallenges.entries()) {
 }
 
 const intermediateChallenges = context.pythonAcademyIntermediateChallenges;
-assert.equal(intermediateChallenges.length, 6, "Expected graded challenges for all six authored Intermediate lessons");
+assert.equal(intermediateChallenges.length, 3, "Expected three graded exercise groups for Intermediate lessons 4–6");
 for (const [lessonIndex, group] of intermediateChallenges.entries()) {
   assert.equal(group.length, 3, "Intermediate lesson " + (lessonIndex + 1) + " must have three graded exercises");
   for (const challenge of group) {
@@ -70,6 +70,7 @@ assert.ok(appSource.includes("loadPyodide({ indexURL: PYODIDE_CDN })"), "Pyodide
 assert.ok(appSource.includes("checkBeginnerChallenge"), "Authored practice must have an output-checking runner");
 assert.ok(appSource.includes("canCompleteCurrentLesson()"), "Lesson completion must use the quiz and practice gate");
 assert.ok(appSource.includes("practicePassed"), "Passed beginner checks must be saved");
+assert.ok(appSource.includes("index>=20&&index<23"), "Intermediate lessons 4–6 must be connected to their graded exercise groups");
 
 const pythonSource = String.raw`import json, subprocess, sys, tempfile
 data = json.load(sys.stdin)
