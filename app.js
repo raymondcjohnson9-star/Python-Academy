@@ -118,7 +118,7 @@ function openLesson(index){
 
 function getGradedChallenges(index){
  if(index>=17&&index<20)return window.pythonAcademyBeginnerChallenges&&window.pythonAcademyBeginnerChallenges[index];
- if(index>=20&&index<23)return window.pythonAcademyIntermediateChallenges&&window.pythonAcademyIntermediateChallenges[index-20];
+ if(index>=20&&index<24)return window.pythonAcademyIntermediateChallenges&&window.pythonAcademyIntermediateChallenges[index-20];
  return null;
 }
 function isPracticeComplete(index){
@@ -220,7 +220,7 @@ function renderTopicExercises(index){
  updateTaskGate();
 }
 function updateTaskGate(){
- const challenges=window.pythonAcademyBeginnerChallenges&&window.pythonAcademyBeginnerChallenges[currentLesson];
+ const challenges=getGradedChallenges(currentLesson);
  const count=challenges?(state.practicePassed[currentLesson]||[]).filter(Boolean).length:taskChecks.filter(Boolean).length;
  const p=document.getElementById("taskProgress");
  if(p)p.textContent=count+" of 3 "+(challenges?"practice checks passed":"exercises attempted");
