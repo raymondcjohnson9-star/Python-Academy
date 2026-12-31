@@ -51,7 +51,7 @@ for (const [lessonIndex, challenges] of beginnerChallenges.entries()) {
 }
 
 const intermediateChallenges = context.pythonAcademyIntermediateChallenges;
-assert.equal(intermediateChallenges.length, 4, "Expected five graded exercise groups for Intermediate lessons 4–8");
+assert.equal(intermediateChallenges.length, 5, "Expected five graded exercise groups for Intermediate lessons 4–8");
 for (const [lessonIndex, group] of intermediateChallenges.entries()) {
   assert.equal(group.length, 3, "Intermediate lesson " + (lessonIndex + 1) + " must have three graded exercises");
   for (const challenge of group) {
