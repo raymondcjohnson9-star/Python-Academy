@@ -4,13 +4,13 @@ A beginner-friendly, non-AI Python learning app. It teaches with structured less
 
 ## Features
 - Five learning levels: Beginner, Intermediate, Advanced, Professional Python and Real-World Projects.
-- 91 lesson entries matching the curriculum roadmap. All 17 Beginner lessons and the first seven Intermediate lessons now have individually authored teaching content; the remaining 68 lessons are introductory starter lessons that still need full editorial development.
+- 91 lesson entries matching the curriculum roadmap. All 17 Beginner lessons and the first eight Intermediate lessons now have individually authored teaching content; the remaining 68 lessons are introductory starter lessons that still need full editorial development.
 - Each lesson includes teaching sections, a runnable example, three practice tasks and a multiple-choice knowledge check.
 - Sequential unlocking: learners must pass the lesson quiz and mark all three practice tasks as attempted before moving on. Practice tasks are currently self-attested, not automatically graded.
 - Resume learning and local progress saved in the browser.
 - In-browser Python execution powered by Pyodide, with captured standard output/error and a separate multi-line input area for Python input() calls.
 - Six guided workflows for learning, practice, review, project planning, debugging and finishing projects.
-- Output-checked Python practice for 72 exercises across all 24 authored lessons (17 Beginner and the first 7 Intermediate topics). Each authored lesson requires all three checks and its knowledge check before the next topic unlocks.
+- Output-checked Python practice for 72 exercises across all 24 authored lessons (17 Beginner and the first 8 Intermediate topics). Each authored lesson requires all three checks and its knowledge check before the next topic unlocks.
 - Installable progressive web app shell with offline caching of the lesson interface and static assets.
 - GitHub Actions quality checks for JavaScript syntax, curriculum consistency, practice-set completeness and Python example syntax.
 
