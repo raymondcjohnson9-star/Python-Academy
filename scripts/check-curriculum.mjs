@@ -7,7 +7,7 @@ const read = (path) => readFile(new URL("../" + path, import.meta.url), "utf8");
 const context = { console };
 context.window = context;
 
-for (const path of ["curriculum.js", "topic-extras.js", "extended-lessons.js", "beginner-authored.js", "beginner-challenges.js", "intermediate-authored.js", "intermediate-next.js", "intermediate-recursion.js", "workflows.js"]) {
+for (const path of ["curriculum.js", "topic-extras.js", "extended-lessons.js", "beginner-authored.js", "beginner-challenges.js", "intermediate-authored.js", "intermediate-next.js", "intermediate-recursion.js", "intermediate-dates.js", "workflows.js"]) {
   runInNewContext(await read(path), context, { filename: path });
 }
 context.topicExtras = context.window.topicExtras;
@@ -51,7 +51,7 @@ for (const [lessonIndex, challenges] of beginnerChallenges.entries()) {
 }
 
 const intermediateChallenges = context.pythonAcademyIntermediateChallenges;
-assert.equal(intermediateChallenges.length, 4, "Expected four graded exercise groups for Intermediate lessons 4–7");
+assert.equal(intermediateChallenges.length, 4, "Expected five graded exercise groups for Intermediate lessons 4–8");
 for (const [lessonIndex, group] of intermediateChallenges.entries()) {
   assert.equal(group.length, 3, "Intermediate lesson " + (lessonIndex + 1) + " must have three graded exercises");
   for (const challenge of group) {
@@ -70,7 +70,7 @@ assert.ok(appSource.includes("loadPyodide({ indexURL: PYODIDE_CDN })"), "Pyodide
 assert.ok(appSource.includes("checkBeginnerChallenge"), "Authored practice must have an output-checking runner");
 assert.ok(appSource.includes("canCompleteCurrentLesson()"), "Lesson completion must use the quiz and practice gate");
 assert.ok(appSource.includes("practicePassed"), "Passed beginner checks must be saved");
-assert.ok(appSource.includes("index>=20&&index<24"), "Intermediate lessons 4–7 must be connected to their graded exercise groups");
+assert.ok(appSource.includes("index>=20&&index<25"), "Intermediate lessons 4–8 must be connected to their graded exercise groups");
 assert.ok(appSource.includes("const challenges=getGradedChallenges(currentLesson)"), "The practice counter must recognise all graded challenge groups");
 
 const pythonSource = String.raw`import json, subprocess, sys, tempfile
