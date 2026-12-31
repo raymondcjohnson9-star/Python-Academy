@@ -118,7 +118,7 @@ function openLesson(index){
 
 function getGradedChallenges(index){
  if(index>=17&&index<20)return window.pythonAcademyBeginnerChallenges&&window.pythonAcademyBeginnerChallenges[index];
- if(index>=20&&index<24)return window.pythonAcademyIntermediateChallenges&&window.pythonAcademyIntermediateChallenges[index-20];
+ if(index>=20&&index<25)return window.pythonAcademyIntermediateChallenges&&window.pythonAcademyIntermediateChallenges[index-20];
  return null;
 }
 function isPracticeComplete(index){
