@@ -4,7 +4,7 @@ A beginner-friendly, non-AI Python learning app. It teaches with structured less
 
 ## Features
 - Five learning levels: Beginner, Intermediate, Advanced, Professional Python and Real-World Projects.
-- 91 lesson entries matching the curriculum roadmap. All 17 Beginner lessons and the first eight Intermediate lessons now have individually authored teaching content; the remaining 68 lessons are introductory starter lessons that still need full editorial development.
+- 91 lesson entries matching the curriculum roadmap. All 17 Beginner lessons and the first eight Intermediate lessons now have individually authored teaching content; the remaining 66 lessons are introductory starter lessons that still need full editorial development.
 - Each lesson includes teaching sections, a runnable example, three practice tasks and a multiple-choice knowledge check.
 - Sequential unlocking: learners must pass the lesson quiz and mark all three practice tasks as attempted before moving on. Practice tasks are currently self-attested, not automatically graded.
 - Resume learning and local progress saved in the browser.
