@@ -37,7 +37,7 @@ for (const [index, lesson] of lessons.entries()) {
 }
 
 const beginnerChallenges = context.pythonAcademyBeginnerChallenges;
-assert.equal(beginnerChallenges.length, 20, "Expected graded challenges for all 23 authored lessons");
+assert.equal(beginnerChallenges.length, 20, "Expected 20 graded challenge groups for Beginner and first three Intermediate topics");
 let gradedChallengeCount = 0;
 for (const [lessonIndex, challenges] of beginnerChallenges.entries()) {
   assert.equal(challenges.length, 3, "Authored lesson " + (lessonIndex + 1) + " must have three graded exercises");
